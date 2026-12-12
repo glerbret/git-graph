@@ -1,0 +1,99 @@
+//#import "@preview/git-graph:0.1.0": *
+
+// For development purpose
+#import "lib.typ": *
+
+#set page(paper: "a3", margin: (inside: 1cm, outside: 1cm, y: 1cm))
+
+#let graph = {
+  commit[initial commit]
+  branch[feature]
+  branch[feature2]
+  commit(branch: "feature")[commit 1]
+  tag[v0.0.1]
+
+  commit(branch: "feature2")[commit 2]
+  commit(type: "delete")[]
+
+  checkout("main")
+  branch[hotfix]
+  commit[bugfix]
+
+  checkout("feature")
+  merge("hotfix", message: [apply hotfix])
+
+  checkout("main")
+  merge("feature", message: [merge feature])
+  tag[v1.0.0]
+
+  checkout("feature2")
+  merge("main")
+  commit(type: "highlight", symbol-color: red)[commit 4]
+
+  checkout("main")
+  merge("feature2")
+  tag[v2.0.0rc1]
+}
+
+#figure(
+  git-graph(
+    direction: ltr,
+    commit-label-display: "horizontal",
+    tag-display: "horizontal",
+    graph,
+  ),
+  caption: [Left-to-right, base theme],
+)
+
+#v(50pt)
+
+#columns(2, gutter: 8pt)[
+  #figure(
+    git-graph(
+      direction: btt,
+      commit-label-display: "none",
+      tag-display: "rotated",
+      theme: forest-theme,
+      graph,
+    ),
+    caption: [Bottom-to-top, forest theme],
+  )
+
+  #colbreak()
+
+  #figure(
+    git-graph(
+      direction: ttb,
+      commit-label-display: "rotated",
+      tag-display: "rotated",
+      theme: neutral-theme,
+      commit-label-default: true,
+      graph,
+    ),
+    caption: [Top-to-bottom, neutral theme],
+  )
+]
+
+#columns(2, gutter: 8pt)[
+  #figure(
+    git-graph(
+      direction: btt,
+      commit-label-display: "side",
+      graph,
+    ),
+    caption: [Commit label on right side],
+  )
+
+  #colbreak()
+
+  #figure(
+    git-graph(
+      direction: btt,
+      commit-label-display: "none",
+      tag-display: "none",
+      branch-label-display: false,
+      graph,
+    ),
+    caption: [No text],
+  )
+]

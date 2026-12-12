@@ -1,0 +1,10 @@
+[package]
+name = "git-graph"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Grégory Lerbret"]
+license = "MIT"
+description = "Draws GIT graphs."
+repository = "https://github.com/glerbret/git-graph"
+keywords = ["git", "graph"]
+#exclude = [".gitignore", "example.typ", "example.pdf", "example.svg", "example_icon.svg"]
