@@ -11,6 +11,67 @@ Draw GIT graphs with:
   - Dedicated colors for a specific branch, commit, or tag.
   - Type of commit (`delete` and `highlight`).
 
+## Getting started
+
+First, import the `git-graph` package and create a graph:
+
+```typ
+#import "@preview/git-graph:0.1.0": *
+
+#git-graph(
+  {
+  }
+)
+```
+
+![Getting started - 1](getting_started_1.png)
+
+Then enter the description of your GIT graph:
+
+```typ
+#import "@preview/git-graph:0.1.0": *
+
+#git-graph(
+  {
+    commit[initial commit]
+    branch("sprint")
+    commit[change 1]
+    commit(type: "delete")[revert]
+    commit[change 2]
+    checkout("main")
+    merge("sprint")
+    tag[v1.0.0]
+  }
+)
+```
+
+![Getting started - 2](getting_started_2.png)
+
+And then, configure the display:
+
+```typ
+#import "@preview/git-graph:0.1.0": *
+
+#git-graph(
+  direction: btt,
+  tag-display: "rotated",
+  commit-label-display: "side",
+  theme: forest-theme,
+  {
+    commit[initial commit]
+    branch("sprint")
+    commit[change 1]
+    commit(type: "delete", symbol-color: red)[revert]
+    commit[change 2]
+    checkout("main")
+    merge("sprint")
+    tag[v1.0.0]
+  },
+)
+```
+
+![Getting started - 3](getting_started_3.png)
+
 ## Example
 
 ```typ

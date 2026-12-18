@@ -562,7 +562,7 @@
   commit-style-spacing: none,
   commit-label-display: "horizontal",
   commit-label-default: false,
-  tag-display: "none",
+  tag-display: "horizontal",
   lane-spacing: none,
   lane-display: true,
 ) = {
